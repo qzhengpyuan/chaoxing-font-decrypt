@@ -1,0 +1,9 @@
+node_modules/
+*.log
+*.tmp
+PLAN.md
+HISTORY.md
+CHANGELOG.md
+RELEASE_NOTES.md
+AGENTS.md
+test/fixtures/private/
