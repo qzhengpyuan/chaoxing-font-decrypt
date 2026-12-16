@@ -1301,9 +1301,24 @@ function readyMap() {
   var retries = new WeakMap();
   var failed = new WeakSet();
 
+  function hasCipherStyle(doc) {
+    var styles;
+    try {
+      styles = doc.querySelectorAll('style');
+    } catch (e) {
+      return false;
+    }
+    for (var i = 0; i < styles.length; i++) {
+      var text = styles[i].textContent || '';
+      if (text.indexOf('font-cxsecret') !== -1) return true;
+      if (text.indexOf('@font-face') !== -1 && text.indexOf('base64,') !== -1) return true;
+    }
+    return false;
+  }
+
   function hasCipher(doc) {
     try {
-      return !!(doc && doc.querySelector && doc.querySelector('.font-cxsecret'));
+      return !!(doc && doc.querySelector && doc.querySelector('.font-cxsecret') && hasCipherStyle(doc));
     } catch (e) {
       return false;
     }
