@@ -27,6 +27,9 @@ test('内置库与许可证齐全', () => {
   const out = build();
   const license = readFileSync(path.join(root, 'vendor', 'LICENSE-pp-font-decrypt.txt'), 'utf8');
   assert.match(license, /MIT License/);
+  const projectLicense = readFileSync(path.join(root, 'LICENSE'), 'utf8');
+  assert.match(projectLicense, /MIT License/);
+  assert.match(projectLicense, /Copyright \(c\) 2026 qzhengpyuan/);
   assert.ok(out.code.includes(out.libHash));
   assert.match(out.code, /FontDecrypt/);
   assert.ok(existsSync(path.join(root, 'vendor', 'pp-font-decrypt-1.2.0.js')));

@@ -1,11 +1,13 @@
 # 学习通字体解密（Chaoxing Font Decrypt）
 
+源码仓库：<https://github.com/qzhengpyuan/chaoxing-font-decrypt>
+
 学习通的作业、章节测验与考试页面使用 `.font-cxsecret` 混淆字体：屏幕上文字显示正常，但 DOM 里是密文码点，选中复制得到的是乱码。本脚本在页面加载和动态更新时把密文还原成原文，并在 `copy` 事件中兜底解密选区，让复制结果正确。
 
 ## 安装
 
 1. 浏览器安装 Tampermonkey 或 ScriptCat。
-2. 打开构建产物 [dist/chaoxing-font-decrypt.user.js](dist/chaoxing-font-decrypt.user.js)，按脚本管理器提示安装。
+2. 打开构建产物 [dist/chaoxing-font-decrypt.user.js](https://github.com/qzhengpyuan/chaoxing-font-decrypt/raw/main/dist/chaoxing-font-decrypt.user.js)，按脚本管理器提示安装。
 3. 刷新学习通作业、章节测验或考试页面。
 
 如果同时装了其他学习通字体解密/强制粘贴脚本，先停用其中的字体解密功能，避免两个脚本重复替换。
@@ -62,4 +64,4 @@ npm test        # 先构建，再跑元数据/许可/离线断言与包装层行
 
 ## 许可
 
-本项目代码采用 MIT 许可。内置的 `pp-font-decrypt` 采用 MIT 许可，许可证全文见 [vendor/LICENSE-pp-font-decrypt.txt](vendor/LICENSE-pp-font-decrypt.txt)，原始文件 SHA-256 记录在构建产物头部与 `vendor/` 中。
+本项目代码采用 MIT 许可，全文见 [LICENSE](LICENSE)。内置的 `pp-font-decrypt` 采用 MIT 许可，许可证全文见 [vendor/LICENSE-pp-font-decrypt.txt](vendor/LICENSE-pp-font-decrypt.txt)，原始文件 SHA-256 记录在构建产物头部与 `vendor/` 中。
