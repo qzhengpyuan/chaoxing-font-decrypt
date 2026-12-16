@@ -18,6 +18,7 @@ test('构建可重复，元数据与版本一致', () => {
   assert.match(a.code, /^\/\/ @grant\s+none$/m);
   assert.match(a.code, /^\/\/ @run-at\s+document-start$/m);
   assert.match(a.code, /^\/\/ @license\s+MIT$/m);
+  assert.match(a.code, /^\/\/ @description:en\s+\S+/m);
   assert.equal((a.code.match(/==UserScript==/g) || []).length, 1);
   const meta = a.code.slice(0, a.code.indexOf('// ==/UserScript=='));
   assert.doesNotMatch(meta, /@require\b|@resource\b/);
