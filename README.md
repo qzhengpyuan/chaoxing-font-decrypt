@@ -1,3 +1,53 @@
-# chaoxing-font-decrypt
+# 学习通字体解密（Chaoxing Font Decrypt）
 
-学习通网页字体混淆解密用户脚本。
+学习通的作业、章节测验与考试页面使用 `.font-cxsecret` 混淆字体：屏幕上文字显示正常，但 DOM 里是密文码点，选中复制得到的是乱码。本脚本在页面加载和动态更新时把密文还原成原文，并在 `copy` 事件中兜底解密选区，让复制结果正确。
+
+## 安装
+
+1. 浏览器安装 Tampermonkey 或 ScriptCat。
+2. 打开构建产物 [dist/chaoxing-font-decrypt.user.js](dist/chaoxing-font-decrypt.user.js)，按脚本管理器提示安装。
+3. 刷新学习通作业、章节测验或考试页面。
+
+如果同时装了其他学习通字体解密/强制粘贴脚本，先停用其中的字体解密功能，避免两个脚本重复替换。
+
+## 覆盖范围
+
+- 域名：`*://*.chaoxing.com/*`
+- 页面：作业、章节测验、考试；只要页面带 `.font-cxsecret` 与 `font-cxsecret` 字体样式就会生效
+- 同源 iframe（含多层嵌套）与页面后续动态插入的内容
+- 复制：普通文本选区；输入框、文本域、`contenteditable` 由内置库跳过
+
+## 工作方式
+
+```
+页面加载 ──► 解出 @font-face 内嵌 TTF ──► 字形轮廓匹配还原码点
+          └─► 文本节点 / 属性值替换为原文，移除 .font-cxsecret
+          └─► MutationObserver 监听后续内容，同源 iframe 递归处理
+复制事件 ──► 若当前文档仍有 .font-cxsecret，先建表再改写 clipboardData
+```
+
+脚本本体是 `src/main.js`（包装层），核心解密库是内置的 [pp-font-decrypt 1.2.0](https://github.com/piaopiaosir/pp-font-decrypt)（MIT），以单个 `.user.js` 形式交付，运行时不发起网络请求。
+
+## 开发
+
+```bash
+npm run build   # 生成 dist/chaoxing-font-decrypt.user.js
+npm test        # 先构建，再跑元数据/许可/离线断言
+```
+
+版本号只在 `package.json` 维护，构建时注入 `@version`。
+
+## 验证记录
+
+2026-12-16 在 BrowserOS neo（`:99`，ScriptCat 1.5.2，用户本人登录态）实测：
+
+- 课程「生化分离与分析技术」→ 章节测试「生物样品预处理-课堂知识回顾性测试」（21 题）。
+- 未启用脚本时：题目 DOM 与剪贴板均为 `擳大肠擮菌中提取一种胞内表达擸重组酶…` 这类密文。
+- 启用脚本后：`.font-cxsecret` 64 → 0，`window.__CX_FONT_DECRYPT__` 为 `{ ok: 1, failed: 0, mapped: 187 }`，页面文本与剪贴板均还原为「从大肠杆菌中提取一种胞内表达的重组酶…」。
+- 从真实入口（课程 → 章节 → 章节测试）进入四层嵌套 iframe，最内层做题页同样解码成功，剪贴板内容正确。
+
+未验证：考试作答页（避免消耗考试机会，字体机制与章节测验相同）；Tampermonkey（只测了 ScriptCat）；非 `chaoxing.com` 的学校自建域名。
+
+## 许可
+
+本项目代码采用 MIT 许可。内置的 `pp-font-decrypt` 采用 MIT 许可，许可证全文见 [vendor/LICENSE-pp-font-decrypt.txt](vendor/LICENSE-pp-font-decrypt.txt)，原始文件 SHA-256 记录在构建产物头部与 `vendor/` 中。
