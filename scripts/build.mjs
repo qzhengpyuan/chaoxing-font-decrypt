@@ -14,6 +14,8 @@ export function build() {
   if (lib.includes('==UserScript==')) throw new Error('vendor still contains userscript metadata');
   const libHash = createHash('sha256').update(libRaw).digest('hex');
   const main = readFileSync(path.join(root, 'src', 'main.js'), 'utf8');
+  const iconSvg = readFileSync(path.join(root, 'assets', 'icon.svg'));
+  const iconUrl = `data:image/svg+xml;base64,${iconSvg.toString('base64')}`;
   const header = [
     '// ==UserScript==',
     '// @name         学习通字体解密',
@@ -24,7 +26,7 @@ export function build() {
     '// @description:en  Restore obfuscated question text on Chaoxing homework, chapter quizzes, and exams so copied text is the original.',
     '// @author       qzhengpyuan',
     '// @license      MIT',
-    '// @icon         https://raw.githubusercontent.com/qzhengpyuan/chaoxing-font-decrypt/main/assets/icon.svg',
+    `// @icon         ${iconUrl}`,
     '// @match        *://*.chaoxing.com/*',
     '// @grant        none',
     '// @run-at       document-start',

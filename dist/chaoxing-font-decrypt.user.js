@@ -7,7 +7,7 @@
 // @description:en  Restore obfuscated question text on Chaoxing homework, chapter quizzes, and exams so copied text is the original.
 // @author       qzhengpyuan
 // @license      MIT
-// @icon         https://raw.githubusercontent.com/qzhengpyuan/chaoxing-font-decrypt/main/assets/icon.svg
+// @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0U1MzkzNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBMzE1MTUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPHBhdGggZD0iTTQyIDUyVjM2QzQyIDI0IDUyIDE3IDY0IDE3Qzc2IDE3IDg2IDI0IDg2IDM2VjQyIgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cmVjdCB4PSIyMiIgeT0iNTAiIHdpZHRoPSI4NCIgaGVpZ2h0PSI2MiIgcng9IjE0IiBmaWxsPSIjRkZGRkZGIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjcxQzFDIiBzdHJva2Utd2lkdGg9IjYuNSIKICAgICBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTYyIDU3UTY3IDU4IDcwIDYzIi8+CiAgICA8cGF0aCBkPSJNMzcgNjhIOTEiLz4KICAgIDxwYXRoIGQ9Ik03OSA2OUM3NCA4MiA2MyA5MyA0NCAxMDEiLz4KICAgIDxwYXRoIGQ9Ik00OSA3MEM1NCA4MiA2NiA5MyA4NiAxMDEiLz4KICA8L2c+Cjwvc3ZnPgo=
 // @match        *://*.chaoxing.com/*
 // @grant        none
 // @run-at       document-start

@@ -18,7 +18,9 @@ test('构建可重复，元数据与版本一致', () => {
   assert.match(a.code, /^\/\/ @grant\s+none$/m);
   assert.match(a.code, /^\/\/ @run-at\s+document-start$/m);
   assert.match(a.code, /^\/\/ @license\s+MIT$/m);
-  assert.match(a.code, /^\/\/ @icon\s+https:\/\/raw\.githubusercontent\.com\/qzhengpyuan\/chaoxing-font-decrypt\/main\/assets\/icon\.svg$/m);
+  const iconMatch = a.code.match(/^\/\/ @icon\s+data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)$/m);
+  assert.ok(iconMatch);
+  assert.equal(Buffer.from(iconMatch[1], 'base64').toString('utf8'), readFileSync(path.join(root, 'assets', 'icon.svg'), 'utf8'));
   assert.match(a.code, /^\/\/ @description:en\s+\S+/m);
   assert.equal((a.code.match(/==UserScript==/g) || []).length, 1);
   const meta = a.code.slice(0, a.code.indexOf('// ==/UserScript=='));
