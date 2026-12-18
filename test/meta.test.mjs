@@ -18,6 +18,7 @@ test('构建可重复，元数据与版本一致', () => {
   assert.match(a.code, /^\/\/ @grant\s+none$/m);
   assert.match(a.code, /^\/\/ @run-at\s+document-start$/m);
   assert.match(a.code, /^\/\/ @license\s+MIT$/m);
+  assert.match(a.code, /^\/\/ @icon\s+https:\/\/raw\.githubusercontent\.com\/qzhengpyuan\/chaoxing-font-decrypt\/main\/assets\/icon\.svg$/m);
   assert.match(a.code, /^\/\/ @description:en\s+\S+/m);
   assert.equal((a.code.match(/==UserScript==/g) || []).length, 1);
   const meta = a.code.slice(0, a.code.indexOf('// ==/UserScript=='));
@@ -26,6 +27,7 @@ test('构建可重复，元数据与版本一致', () => {
 
 test('内置库与许可证齐全', () => {
   const out = build();
+  assert.ok(existsSync(path.join(root, 'assets', 'icon.svg')));
   const license = readFileSync(path.join(root, 'vendor', 'LICENSE-pp-font-decrypt.txt'), 'utf8');
   assert.match(license, /MIT License/);
   const projectLicense = readFileSync(path.join(root, 'LICENSE'), 'utf8');

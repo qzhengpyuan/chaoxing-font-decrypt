@@ -2,11 +2,12 @@
 // @name         学习通字体解密
 // @name:en      Chaoxing Font Decrypt
 // @namespace    https://github.com/qzhengpyuan/chaoxing-font-decrypt
-// @version      0.1.1
+// @version      0.1.2
 // @description  还原学习通作业、章节测验、考试中被混淆字体的题目文字，复制得到正确原文
 // @description:en  Restore obfuscated question text on Chaoxing homework, chapter quizzes, and exams so copied text is the original.
 // @author       qzhengpyuan
 // @license      MIT
+// @icon         https://raw.githubusercontent.com/qzhengpyuan/chaoxing-font-decrypt/main/assets/icon.svg
 // @match        *://*.chaoxing.com/*
 // @grant        none
 // @run-at       document-start

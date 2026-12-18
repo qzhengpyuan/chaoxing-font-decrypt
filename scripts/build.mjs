@@ -24,6 +24,7 @@ export function build() {
     '// @description:en  Restore obfuscated question text on Chaoxing homework, chapter quizzes, and exams so copied text is the original.',
     '// @author       qzhengpyuan',
     '// @license      MIT',
+    '// @icon         https://raw.githubusercontent.com/qzhengpyuan/chaoxing-font-decrypt/main/assets/icon.svg',
     '// @match        *://*.chaoxing.com/*',
     '// @grant        none',
     '// @run-at       document-start',
