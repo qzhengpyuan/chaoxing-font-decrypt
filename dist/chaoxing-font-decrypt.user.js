@@ -1355,6 +1355,7 @@ function readyMap() {
     try {
       res = FD.cxDecode(doc);
     } catch (e) {}
+    try { delete doc.__ppCipherCharMap; } catch (e) {}
     if (res && res.ok) {
       state.ok += 1;
       state.mapped += res.mapped || 0;
